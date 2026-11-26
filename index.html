@@ -19,6 +19,10 @@ h2{font-size:1.25rem;margin:0 0 .3em}
 .tag{font:600 .8rem system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
 .story{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
 .story p{margin:.6em 0}
+.intro{margin:14px 0 4px;font-size:1.05rem}
+.intro p{margin:0}
+.story summary{cursor:pointer;font-weight:700;font-size:1.1rem}
+.story[open] summary{margin-bottom:6px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
 .stat b{display:block;font:700 1.15rem system-ui,sans-serif}
@@ -73,17 +77,21 @@ a{color:var(--acc)}
 
 <div class="goal"><div class="sm">Total to clear</div><div class="big"><span id="gInr"></span> <span class="sm" id="gUsd"></span></div><div class="gbar"><i id="gFill"></i></div><div class="sm" id="gTxt"></div><div class="sm" id="gFx" style="margin-top:4px"></div></div>
 
+<div class="intro">
+<p>I’m <span data-name></span>, a solo founder in Bengaluru. I’ve lived with alopecia since childhood, and I’m building <a href="https://app.happiheal.in/" target="_blank" rel="noopener">HappiHeal</a> to help people with hair loss feel less alone. My family’s gold is now saved, but the debts and interest remain, so I’m asking you to pick a bill. <a href="#story" onclick="openStory()">Read my full story</a></p>
+</div>
+
 <div class="urgent" id="urgent"></div>
 
-<div class="story">
-<h2>Why I’m here</h2>
+<details class="story" id="story">
+<summary>My full story</summary>
 <p>I’m <span data-name></span>, a solo founder in Bengaluru. I’ve lived with alopecia, an autoimmune condition, since I was a child. It slowly took away my confidence, and I couldn’t continue in a regular corporate job.</p>
 <p>I didn’t want to give up, so I started building <a href="https://app.happiheal.in/" target="_blank" rel="noopener">HappiHeal</a>, an app that helps people going through hair loss feel less alone. It’s still early and it isn’t earning enough yet, but I believe in it.</p>
 <p>Years of home and family expenses, and debt with interest piling up year after year, left me carrying more than I can manage. I paid what I could for a long time, then I started missing EMIs, and the interest kept growing every single day.</p>
 <p>The gold loans started with my parents. To make sure the family’s gold wasn’t lost, I renewed those loans in my own name and kept paying the interest every month. Then I missed three months, and one of them went to auction. I have now renewed that one in my mother’s name to save the jewels. All of these gold loans carry 20.9% interest a year, payable monthly.</p>
 <p>I also borrowed from friends and family when no bank would help. They trusted me without paperwork, and repaying them is a debt of honour as much as money.</p>
 <p>I’m not hiding any of this. I’d rather show every bill openly and ask for help than lose the gold or let this keep growing. Any amount helps, and I’ll post proof as each bill is cleared. Everything you send goes to the bills on this page.</p>
-</div>
+</details>
 
 <div class="stats">
 <div class="stat"><b id="sDue"></b><span>still to raise</span></div>
@@ -117,7 +125,7 @@ var CFG = {
   paypal: "",
   xHandle: "harshitha_816",
   email: "hmv18885@gmail.com",
-  updated: "16 Nov 2026",
+  updated: "26 Nov 2026",
   usdRate: 94,
   usdAsOn: "13 Nov 2026",
   hook: "",  /* paste the Apps Script web app URL here to turn on automatic bank-detail emails */
@@ -127,9 +135,9 @@ var CFG = {
 var BILLS = [
  {id:1, type:"Credit card", lender:"Standard Chartered", end:"3077", due:87874.64, orig:87874.64, raised:0, paid:false, tag:"NPA", min:500,
   story:"Everyday home expenses and older debts ended up on this card. I paid the minimum for months, but the interest outgrew me.", lender_direct:true},
- {id:2, accrues:true, asOn:"16 Nov 2026", type:"Personal loan", lender:"IDFC First Bank", end:"7902", due:72791, orig:195408, raised:0, paid:false, tag:"NPA", min:8072,
+ {id:2, accrues:true, asOn:"26 Nov 2026", type:"Personal loan", lender:"IDFC First Bank", end:"7902", due:73033, orig:195408, raised:0, paid:false, tag:"NPA", min:8072,
   story:"I have already repaid about 63% of this loan. Seven EMIs are pending, three of them overdue, and late payment fees and charges have been added on top, which keeps pushing the balance up. One EMI is ₹8,072, and paying the balance closes the loan for good.", lender_direct:true},
- {id:3, accrues:true, asOn:"16 Nov 2026", type:"Personal loan", lender:"Kissht (SMFG India Credit)", end:"", due:31200, orig:85500, raised:0, paid:false, tag:"NPA", min:500,
+ {id:3, accrues:true, asOn:"26 Nov 2026", type:"Personal loan", lender:"Kissht (SMFG India Credit)", end:"", due:31352, orig:85500, raised:0, paid:false, tag:"NPA", min:500,
   story:"I missed the last three EMIs and interest adds every day. A small amount here stops the clock.", lender_direct:true},
  {id:4, type:"Gold loan", lender:"Mahalakshmi Bankers", end:"", due:34000, orig:34000, raised:0, paid:false, min:500,
   story:"A smaller gold loan with a banker. Clearing it brings this gold home too.", lender_direct:false},
@@ -141,8 +149,8 @@ var BILLS = [
   story:"This was the loan that went to auction. I have renewed it in my mother’s name to save the jewels. Clearing the principal ends the interest and keeps the jewels safe.", lender_direct:false},
  {id:8, type:"Gold loan", lender:"Muthoot Mcred", end:"9791", due:291000, orig:291000, raised:0, paid:false, min:500, rate:"20.9", intDay:"6th",
   story:"Renewed in my name so the gold stays with my family. Reducing the principal cuts the interest I pay every month.", lender_direct:false},
- {id:9, type:"Home rent", lender:"Rent and maintenance", end:"", due:53040, orig:53040, raised:0, paid:false, tag:"2 months overdue", min:500,
-  story:"My rent is two months behind: ₹25,000 for October, and ₹25,000 plus ₹3,040 maintenance for November. Keeping a roof over my head while I clear everything else is part of getting back on my feet.", lender_direct:false, direct_me:true},
+ {id:9, type:"Home rent", lender:"Rent and maintenance", end:"", due:81040, orig:81040, raised:0, paid:false, tag:"3 months due", min:500,
+  story:"My rent is three months behind: ₹25,000 for October, ₹25,000 plus ₹3,040 maintenance for November, and ₹25,000 plus ₹3,000 maintenance for December. Keeping a roof over my head while I clear everything else is part of getting back on my feet.", lender_direct:false, direct_me:true},
  {id:10, type:"Hand loan", lender:"Friends & family", end:"", due:512290, orig:512290, raised:0, paid:false, min:500,
   story:"When no bank would help, people who believed in me lent me money with no paperwork. They have been patient. Money sent here comes to me and I repay them directly, so they can be repaid first and I can look them in the eye.", lender_direct:false, direct_me:true}
 ];
@@ -181,7 +189,7 @@ function render(){
     +'<p style="margin:.5em 0">'+b.story+'</p>'
     +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
     +'<div class="sm">'+f(b.raised)+' received · '+Math.round(pct)+'% of this bill</div>'
-    +(b.rate&&!b.paid?'<div class="sm" style="margin-top:4px">Principal amount. Interest '+b.rate+'% p.a., payable monthly on the '+b.intDay+'.</div>':"")
+    +(b.rate&&!b.paid?'<div class="sm" style="margin-top:4px">Principal amount. Interest '+b.rate+'% p.a. is added every month and must be paid: about '+f(b.due*b.rate/1200)+' a month, due on the '+b.intDay+'.</div>':"")
     +(b.accrues&&!b.paid?'<div class="sm" style="color:var(--warn);margin-top:4px">Amount as of '+(b.asOn||CFG.asOn)+'. Interest keeps adding every day it stays unpaid.</div>':"")
     +(b.paid?"":'<button class="btn" onclick="openBill('+i+')">Help with this bill</button>')
     +'</div>'}).join("");
@@ -245,6 +253,8 @@ function upd(){
 function copyUpi(){try{navigator.clipboard.writeText(CFG.upi)}catch(e){}}
 function closeM(){$("modal").classList.remove("on")}
 $("modal").addEventListener("click",function(e){if(e.target===this)closeM()});
+function openStory(){$("story").open=true}
+if(location.hash==="#story"){openStory()}
 render();
 </script>
 </body>
