@@ -80,7 +80,7 @@ a{color:var(--acc)}
 <p>I’m <span data-name></span>, a solo founder in Bengaluru. I’ve lived with alopecia, an autoimmune condition, since I was a child. It slowly took away my confidence, and I couldn’t continue in a regular corporate job.</p>
 <p>I didn’t want to give up, so I started building <a href="https://app.happiheal.in/" target="_blank" rel="noopener">HappiHeal</a>, an app that helps people going through hair loss feel less alone. It’s still early and it isn’t earning enough yet, but I believe in it.</p>
 <p>Years of home and family expenses, and debt with interest piling up year after year, left me carrying more than I can manage. I paid what I could for a long time, then I started missing EMIs, and the interest kept growing every single day.</p>
-<p>The gold loans started with my parents. To make sure the family’s gold wasn’t lost, I renewed those loans in my own name and kept paying the interest every month. Then I missed three months, and one of them has now moved to auction.</p>
+<p>The gold loans started with my parents. To make sure the family’s gold wasn’t lost, I renewed those loans in my own name and kept paying the interest every month. Then I missed three months, and one of them went to auction. I have now renewed that one in my mother’s name to save the jewels. All of these gold loans carry 20.9% interest a year, payable monthly.</p>
 <p>I also borrowed from friends and family when no bank would help. They trusted me without paperwork, and repaying them is a debt of honour as much as money.</p>
 <p>I’m not hiding any of this. I’d rather show every bill openly and ask for help than lose the gold or let this keep growing. Any amount helps, and I’ll post proof as each bill is cleared. Everything you send goes to the bills on this page.</p>
 </div>
@@ -120,30 +120,31 @@ var CFG = {
   updated: "16 Nov 2026",
   usdRate: 94,
   usdAsOn: "13 Nov 2026",
+  hook: "",  /* paste the Apps Script web app URL here to turn on automatic bank-detail emails */
   asOn: "10 Nov 2026"
 };
 /* raised = rupees received for that bill so far; set paid:true when closed */
 var BILLS = [
- {id:7, accrues:true, asOn:"16 Nov 2026", type:"Gold loan", lender:"Muthoot Mcred", end:"7385", due:216500, orig:216500, raised:0, paid:false, hot:true, deadline:"2026-11-17", tag:"AUCTION · most urgent",
-  story:"Interest at 20.9%. I paid only the interest each month, missed three months, and this loan has now moved to auction. Clearing it keeps my family’s gold.", lender_direct:false},
  {id:1, type:"Credit card", lender:"Standard Chartered", end:"3077", due:87874.64, orig:87874.64, raised:0, paid:false, tag:"NPA", min:500,
   story:"Everyday home expenses and older debts ended up on this card. I paid the minimum for months, but the interest outgrew me.", lender_direct:true},
  {id:2, accrues:true, asOn:"16 Nov 2026", type:"Personal loan", lender:"IDFC First Bank", end:"7902", due:72791, orig:195408, raised:0, paid:false, tag:"NPA", min:8072,
   story:"I have already repaid about 63% of this loan. Seven EMIs are pending, three of them overdue, and late payment fees and charges have been added on top, which keeps pushing the balance up. One EMI is ₹8,072, and paying the balance closes the loan for good.", lender_direct:true},
  {id:3, accrues:true, asOn:"16 Nov 2026", type:"Personal loan", lender:"Kissht (SMFG India Credit)", end:"", due:31200, orig:85500, raised:0, paid:false, tag:"NPA", min:500,
   story:"I missed the last three EMIs and interest adds every day. A small amount here stops the clock.", lender_direct:true},
- {id:5, accrues:true, asOn:"16 Nov 2026", type:"Gold loan", lender:"Muthoot Mcred", end:"9791", due:292816, orig:292816, raised:0, paid:false, min:500,
-  story:"Renewed in my name so the gold stays with my family. I pay 20.9% interest on the 6th of every month. Reducing the principal cuts that interest.", lender_direct:false},
- {id:6, accrues:true, asOn:"16 Nov 2026", type:"Gold loan", lender:"Muthoot Mcred", end:"9793", due:301868, orig:301868, raised:0, paid:false, min:500,
-  story:"Same story: my parents’ gold, renewed in my name, interest paid on the 6th each month. Every rupee toward the principal brings the gold closer to home.", lender_direct:false},
- {id:4, accrues:true, asOn:"16 Nov 2026", type:"Gold loan", lender:"Muthoot Mcred", end:"9807", due:109611, orig:109611, raised:0, paid:false, min:500,
-  story:"Renewed in my name to protect the gold. Interest of 20.9% is paid on the 7th of every month.", lender_direct:false},
- {id:10, type:"Gold loan", lender:"Mahalakshmi Bankers", end:"", due:34000, orig:34000, raised:0, paid:false, min:500,
+ {id:4, type:"Gold loan", lender:"Mahalakshmi Bankers", end:"", due:34000, orig:34000, raised:0, paid:false, min:500,
   story:"A smaller gold loan with a banker. Clearing it brings this gold home too.", lender_direct:false},
- {id:8, type:"Hand loan", lender:"Friends & family", end:"", due:487290, orig:487290, raised:0, paid:false, min:500,
-  story:"When no bank would help, people who believed in me lent me money with no paperwork. They have been patient. Money sent here comes to me and I repay them directly, so they can be repaid first and I can look them in the eye.", lender_direct:false, direct_me:true},
+ {id:5, type:"Gold loan", lender:"Muthoot Mcred", end:"9793", due:300000, orig:300000, raised:0, paid:false, min:500, rate:"20.9", intDay:"6th",
+  story:"My parents’ gold, renewed in my name so it stays with the family. Every rupee toward the principal brings the gold closer to home.", lender_direct:false},
+ {id:6, type:"Gold loan", lender:"Muthoot Mcred", end:"9807", due:108900, orig:108900, raised:0, paid:false, min:500, rate:"20.9", intDay:"7th",
+  story:"Renewed in my name to protect the gold.", lender_direct:false},
+ {id:7, type:"Gold loan", lender:"Muthoot Mcred (in my mother’s name)", end:"9866", due:193000, orig:193000, raised:0, paid:false, min:500, rate:"20.9", intDay:"18th",
+  story:"This was the loan that went to auction. I have renewed it in my mother’s name to save the jewels. Clearing the principal ends the interest and keeps the jewels safe.", lender_direct:false},
+ {id:8, type:"Gold loan", lender:"Muthoot Mcred", end:"9791", due:291000, orig:291000, raised:0, paid:false, min:500, rate:"20.9", intDay:"6th",
+  story:"Renewed in my name so the gold stays with my family. Reducing the principal cuts the interest I pay every month.", lender_direct:false},
  {id:9, type:"Home rent", lender:"Rent and maintenance", end:"", due:53040, orig:53040, raised:0, paid:false, tag:"2 months overdue", min:500,
-  story:"My rent is two months behind: ₹25,000 for October, and ₹25,000 plus ₹3,040 maintenance for November. Keeping a roof over my head while I clear everything else is part of getting back on my feet.", lender_direct:false, direct_me:true}
+  story:"My rent is two months behind: ₹25,000 for October, and ₹25,000 plus ₹3,040 maintenance for November. Keeping a roof over my head while I clear everything else is part of getting back on my feet.", lender_direct:false, direct_me:true},
+ {id:10, type:"Hand loan", lender:"Friends & family", end:"", due:512290, orig:512290, raised:0, paid:false, min:500,
+  story:"When no bank would help, people who believed in me lent me money with no paperwork. They have been patient. Money sent here comes to me and I repay them directly, so they can be repaid first and I can look them in the eye.", lender_direct:false, direct_me:true}
 ];
 /* ========================================= */
 
@@ -180,6 +181,7 @@ function render(){
     +'<p style="margin:.5em 0">'+b.story+'</p>'
     +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
     +'<div class="sm">'+f(b.raised)+' received · '+Math.round(pct)+'% of this bill</div>'
+    +(b.rate&&!b.paid?'<div class="sm" style="margin-top:4px">Principal amount. Interest '+b.rate+'% p.a., payable monthly on the '+b.intDay+'.</div>':"")
     +(b.accrues&&!b.paid?'<div class="sm" style="color:var(--warn);margin-top:4px">Amount as of '+(b.asOn||CFG.asOn)+'. Interest keeps adding every day it stays unpaid.</div>':"")
     +(b.paid?"":'<button class="btn" onclick="openBill('+i+')">Help with this bill</button>')
     +'</div>'}).join("");
@@ -199,15 +201,35 @@ function openBill(i){
   +'<div class="pane on" id="p0"><div id="qr"></div><div class="sm" style="text-align:center">Scan, or copy my UPI ID. Put “Bill '+cur.id+'” in the note.</div><div class="code" id="upiid"></div>'
   +'<button class="btn" style="width:100%" onclick="copyUpi()">Copy UPI ID</button><p><a id="upilink" href="#">Open in my UPI app (phone)</a></p></div>'
   +(CFG.paypal?'<div class="pane" id="p1"><p>Pay with PayPal from anywhere. Add “Bill '+cur.id+'” in the note.</p><a href="'+CFG.paypal+'" target="_blank" rel="noopener"><button class="btn" style="width:100%">Open PayPal</button></a></div>':"")
-  +'<div class="pane" id="p2"><p>For bank transfers and international (SWIFT) transfers, including from Wise or a bank abroad, just message me by email or DM and I will send you my bank details right away. I share them privately so they are not posted publicly.</p>'
-  +'<a href="'+mail("Bank transfer for Bill "+cur.id)+'"><button class="btn" style="width:100%">Email me and I’ll send my bank details</button></a>'
-  +'<p class="sm">Or DM me on X and I’ll send them there: <a href="https://x.com/'+CFG.xHandle+'" target="_blank" rel="noopener">@'+CFG.xHandle+'</a></p></div>'
+  +'<div class="pane" id="p2">'+bankPane()+'<p class="sm">Or DM me on X: <a href="https://x.com/'+CFG.xHandle+'" target="_blank" rel="noopener">@'+CFG.xHandle+'</a></p></div>'
   +(cur.lender_direct?'<div class="pane" id="p3"><p>You can pay the lender directly with a private payment link or steps from me, so the money never touches my account. I will send it only to someone who is about to pay.</p>'
   +'<a href="'+mail("Payment link for Bill "+cur.id)+'"><button class="btn" style="width:100%">Email me and I’ll send the payment link</button></a></div>':"")
   +'<p class="sm" style="margin-top:14px"><b>After paying:</b> send me the receipt on X or by <a href="'+mail("Receipt for Bill "+cur.id)+'">email</a>, mention Bill '+cur.id+', and I will update the page and post proof.</p>';
   $("modal").classList.add("on");
   $("upiid").textContent=CFG.upi;
   upd();
+}
+function bankPane(){
+  if(CFG.hook){
+    return '<p>Enter your email and my bank details arrive in your inbox within a minute. Works for bank transfers and international (SWIFT) transfers, including from Wise or a bank abroad.</p>'
+    +'<input id="rqEmail" type="email" placeholder="Your email address" autocomplete="email">'
+    +'<input id="rqHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">'
+    +'<button class="btn" style="width:100%;margin-top:8px" onclick="sendBank()">Email me the bank details</button>'
+    +'<div class="sm" id="rqMsg" style="margin:6px 0 10px"></div>';
+  }
+  return '<p>For bank transfers and international (SWIFT) transfers, including from Wise or a bank abroad, just message me by email or DM and I will send you my bank details right away.</p>'
+    +'<a href="'+mail("Bank transfer for Bill "+cur.id)+'"><button class="btn" style="width:100%">Email me and I’ll send my bank details</button></a>';
+}
+function sendBank(){
+  var e=$("rqEmail").value.trim(),m=$("rqMsg");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){m.textContent="Please enter a valid email address.";return}
+  if($("rqHp").value){return}
+  m.textContent="Sending…";
+  var a=parseFloat($("amt").value)||"";
+  var body=new URLSearchParams({email:e,bill:cur.id,lender:cur.lender,amount:a});
+  fetch(CFG.hook,{method:"POST",mode:"no-cors",body:body})
+   .then(function(){m.textContent="Sent. Check your inbox (and spam folder) in a minute. Thank you."})
+   .catch(function(){m.textContent="Could not send. Please email me at "+CFG.email+" and I will reply straight away."});
 }
 function mail(s){return "mailto:"+CFG.email+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent("Hi, I’d like to help with this bill.")}
 function setAmt(v){$("amt").value=v;upd()}
