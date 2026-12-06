@@ -41,6 +41,10 @@ h2{font-size:1.25rem;margin:0 0 .3em}
 .usd{display:block;font:500 .8rem system-ui,sans-serif;color:var(--mute);white-space:nowrap}
 .goal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
 .goal .big{font:700 1.9rem system-ui,sans-serif;line-height:1.2}
+.goalbtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.goalbtns button{flex:1;min-width:140px}
+.crow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.camt{font:700 1rem system-ui,sans-serif;white-space:nowrap}
 .gbar{height:16px;background:var(--bar);border-radius:99px;overflow:hidden;margin:12px 0 6px}
 .gbar i{display:block;height:100%;width:0;background:#0f766e;border-radius:99px;transition:width .6s}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gbar i{background:#2dd4bf}}
@@ -55,8 +59,6 @@ button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-size:.9
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.on{display:flex}
 .sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chips button{padding:7px 12px;font-size:.85rem}
 input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:1rem}
 .tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
 .tabs button{flex:1;min-width:110px;background:var(--bar);color:var(--ink);padding:9px}
@@ -75,7 +77,7 @@ a{color:var(--acc)}
 <h1>Pick a bill. Clear a bill.</h1>
 <p class="sans" style="color:var(--mute);margin:0">Every bill below is real, with the amount still due. Choose one, pay any amount, and watch it turn <b>PAID</b>.</p>
 
-<div class="goal"><div class="sm">Total to clear</div><div class="big"><span id="gInr"></span> <span class="sm" id="gUsd"></span></div><div class="gbar"><i id="gFill"></i></div><div class="sm" id="gTxt"></div><div class="sm" id="gFx" style="margin-top:4px"></div></div>
+<div class="goal"><div class="sm">Total to clear</div><div class="big"><span id="gInr"></span> <span class="sm" id="gUsd"></span></div><div class="gbar"><i id="gFill"></i></div><div class="sm" id="gTxt"></div><div class="sm" id="gFx" style="margin-top:4px"></div><div class="goalbtns"><button class="btn" onclick="openGeneral()">Give any amount</button><button class="ghost" id="cBtn" onclick="openList()">Contributors</button></div></div>
 
 <div class="intro">
 <p>I’m <span data-name></span>, a solo founder in Bengaluru. I’ve lived with alopecia since childhood, and I’m building <a href="https://app.happiheal.in/" target="_blank" rel="noopener">HappiHeal</a> to help people with hair loss feel less alone. My family’s gold is now saved, but the debts and interest remain, so I’m asking you to pick a bill. <a href="#story" onclick="openStory()">Read my full story</a></p>
@@ -101,14 +103,14 @@ a{color:var(--acc)}
 
 <div class="how">
 <div><b>1. Choose</b>a bill, in priority order</div>
-<div><b>2. Pay</b>UPI, or message me and I’ll send bank, international (SWIFT) or direct lender details</div>
+<div><b>2. Pay</b>UPI, PayPal, or bank transfer (SWIFT too)</div>
 <div><b>3. Proof</b>send the receipt and I’ll post the update</div>
 </div>
 
 <div id="list"></div>
 
 <div class="foot">
-<p><b>How the money is used.</b> Payments you send to me go to me personally and I apply them to the bills listed here. Where a lender allows it, you can pay the lender directly instead; message me and I will send the link. This is not a registered charity, nothing is tax-deductible, and there are no rewards beyond my thanks. Please only pay using the details shown on this page or sent by me from my official handle. I will never ask for your OTP or password.</p>
+<p><b>How the money is used.</b> Payments you send to me go to me personally and I apply them to the bills listed here. A gift with no bill chosen goes to the bills in the order listed. This is not a registered charity, nothing is tax-deductible, and there are no rewards beyond my thanks. Please only pay using the details shown on this page or sent by me from my official handle. I will never ask for your OTP or password.</p>
 <p id="fxnote"></p>
 <p>Last updated <span id="upd"></span></p>
 </div>
@@ -122,10 +124,10 @@ a{color:var(--acc)}
 var CFG = {
   name: "Harshitha M V",
   upi: "harshithamv93@sbi",
-  paypal: "",
+  paypal: "https://paypal.me/Harshithamv816",
   xHandle: "harshitha_816",
   email: "hmv18885@gmail.com",
-  updated: "26 Nov 2026",
+  updated: "6 Dec 2026",
   usdRate: 94,
   usdAsOn: "13 Nov 2026",
   hook: "",  /* paste the Apps Script web app URL here to turn on automatic bank-detail emails */
@@ -135,8 +137,8 @@ var CFG = {
 var BILLS = [
  {id:1, type:"Credit card", lender:"Standard Chartered", end:"3077", due:87874.64, orig:87874.64, raised:0, paid:false, tag:"NPA", min:500,
   story:"Everyday home expenses and older debts ended up on this card. I paid the minimum for months, but the interest outgrew me.", lender_direct:true},
- {id:2, accrues:true, asOn:"26 Nov 2026", type:"Personal loan", lender:"IDFC First Bank", end:"7902", due:73033, orig:195408, raised:0, paid:false, tag:"NPA", min:8072,
-  story:"I have already repaid about 63% of this loan. Seven EMIs are pending, three of them overdue, and late payment fees and charges have been added on top, which keeps pushing the balance up. One EMI is ₹8,072, and paying the balance closes the loan for good.", lender_direct:true},
+ {id:2, accrues:true, asOn:"6 Dec 2026", type:"Personal loan", lender:"IDFC First Bank", end:"7902", due:73666, orig:195408, raised:0, paid:false, tag:"NPA", min:8072,
+  story:"I have already repaid about 62% of this loan. Four EMIs are pending, and late payment fees and charges have been added on top, which keeps pushing the balance up. One EMI is ₹8,072, and paying the foreclosure amount closes the loan for good.", lender_direct:true},
  {id:3, accrues:true, asOn:"26 Nov 2026", type:"Personal loan", lender:"Kissht (SMFG India Credit)", end:"", due:31352, orig:85500, raised:0, paid:false, tag:"NPA", min:500,
   story:"I missed the last three EMIs and interest adds every day. A small amount here stops the clock.", lender_direct:true},
  {id:4, type:"Gold loan", lender:"Mahalakshmi Bankers", end:"", due:34000, orig:34000, raised:0, paid:false, min:500,
@@ -153,6 +155,12 @@ var BILLS = [
   story:"My rent is three months behind: ₹25,000 for October, ₹25,000 plus ₹3,040 maintenance for November, and ₹25,000 plus ₹3,000 maintenance for December. Keeping a roof over my head while I clear everything else is part of getting back on my feet.", lender_direct:false, direct_me:true},
  {id:10, type:"Hand loan", lender:"Friends & family", end:"", due:512290, orig:512290, raised:0, paid:false, min:500,
   story:"When no bank would help, people who believed in me lent me money with no paperwork. They have been patient. Money sent here comes to me and I repay them directly, so they can be repaid first and I can look them in the eye.", lender_direct:false, direct_me:true}
+];
+
+/* Contributors: add one line per payment. bill = the bill number it was applied to (or "General").
+   Names only with the donor's permission; use "Anonymous" otherwise. Amounts are in rupees.
+   Example: {name:"Priya S.", amount:500, bill:5, date:"12 Dec 2026"}, */
+var CONTRIBUTORS = [
 ];
 /* ========================================= */
 
@@ -197,22 +205,25 @@ function render(){
 
 var cur=null;
 function openBill(i){
-  cur=BILLS[i];
-  var min=cur.min||500;
-  var chips=[min,1000,5000,10000].filter(function(v,k,a){return a.indexOf(v)===k&&v<cur.due}).concat([Math.round(cur.due)]);
+  cur=BILLS[i];cur.ref="Bill "+cur.id;
+  cur.title="Bill "+cur.id+": "+cur.lender+(cur.end?" ("+cur.end+")":"");
+  cur.sub="Still due "+f(cur.due)+" (≈ "+usd(cur.due)+"). Any amount helps.";
+  showPay();
+}
+function openGeneral(){
+  cur={id:"General",ref:"General",lender:"General",end:"",title:"Give any amount",sub:"Gifts are applied to the bills in the order listed, starting with Bill 1. Thank you for anything you can give."};
+  showPay();
+}
+function showPay(){
   $("sheet").innerHTML=
-   '<div class="row"><h2>Bill '+cur.id+': '+cur.lender+(cur.end?' ('+cur.end+')':"")+'</h2><button class="ghost" onclick="closeM()">Close</button></div>'
-  +'<div class="sm">Still due '+f(cur.due)+' (≈ '+usd(cur.due)+'). Any amount helps.</div>'
-  +'<label class="sm" style="display:block;margin-top:10px">Amount (INR, optional)</label><input id="amt" type="number" min="1" inputmode="numeric" placeholder="e.g. 1000" oninput="upd()">'
-  +'<div class="chips">'+chips.map(function(v){return '<button class="ghost" onclick="setAmt('+v+')">'+f(v)+' (≈ '+usd(v)+')</button>'}).join("")+'</div>'
-  +'<div class="tabs"><button class="on" onclick="tab(0,this)">UPI (India)</button>'+(CFG.paypal?'<button onclick="tab(1,this)">PayPal</button>':"")+'<button onclick="tab(2,this)">Bank / International</button>'+(cur.lender_direct?'<button onclick="tab(3,this)">Pay lender</button>':"")+'</div>'
-  +'<div class="pane on" id="p0"><div id="qr"></div><div class="sm" style="text-align:center">Scan, or copy my UPI ID. Put “Bill '+cur.id+'” in the note.</div><div class="code" id="upiid"></div>'
+   '<div class="row"><h2>'+cur.title+'</h2><button class="ghost" onclick="closeM()">Close</button></div>'
+  +'<div class="sm">'+cur.sub+'</div>'
+  +'<div class="tabs"><button class="on" onclick="tab(0,this)">UPI (India)</button>'+(CFG.paypal?'<button onclick="tab(1,this)">PayPal</button>':"")+'<button onclick="tab(2,this)">Bank / International</button>'+'</div>'
+  +'<div class="pane on" id="p0"><div id="qr"></div><div class="sm" style="text-align:center">Scan, or copy my UPI ID. Put “'+cur.ref+'” in the note.</div><div class="code" id="upiid"></div>'
   +'<button class="btn" style="width:100%" onclick="copyUpi()">Copy UPI ID</button><p><a id="upilink" href="#">Open in my UPI app (phone)</a></p></div>'
-  +(CFG.paypal?'<div class="pane" id="p1"><p>Pay with PayPal from anywhere. Add “Bill '+cur.id+'” in the note.</p><a href="'+CFG.paypal+'" target="_blank" rel="noopener"><button class="btn" style="width:100%">Open PayPal</button></a></div>':"")
+  +(CFG.paypal?'<div class="pane" id="p1"><p>Pay with PayPal from anywhere. Add “'+cur.ref+'” in the note.</p><a href="'+CFG.paypal+'" target="_blank" rel="noopener"><button class="btn" style="width:100%">Open PayPal</button></a></div>':"")
   +'<div class="pane" id="p2">'+bankPane()+'<p class="sm">Or DM me on X: <a href="https://x.com/'+CFG.xHandle+'" target="_blank" rel="noopener">@'+CFG.xHandle+'</a></p></div>'
-  +(cur.lender_direct?'<div class="pane" id="p3"><p>You can pay the lender directly with a private payment link or steps from me, so the money never touches my account. I will send it only to someone who is about to pay.</p>'
-  +'<a href="'+mail("Payment link for Bill "+cur.id)+'"><button class="btn" style="width:100%">Email me and I’ll send the payment link</button></a></div>':"")
-  +'<p class="sm" style="margin-top:14px"><b>After paying:</b> send me the receipt on X or by <a href="'+mail("Receipt for Bill "+cur.id)+'">email</a>, mention Bill '+cur.id+', and I will update the page and post proof.</p>';
+  +'<p class="sm" style="margin-top:14px"><b>After paying:</b> send me the receipt on X or by <a href="'+mail("Receipt for "+cur.ref)+'">email</a>, mention '+cur.ref+', and I will update the page and post proof.</p>';
   $("modal").classList.add("on");
   $("upiid").textContent=CFG.upi;
   upd();
@@ -226,26 +237,36 @@ function bankPane(){
     +'<div class="sm" id="rqMsg" style="margin:6px 0 10px"></div>';
   }
   return '<p>For bank transfers and international (SWIFT) transfers, including from Wise or a bank abroad, just message me by email or DM and I will send you my bank details right away.</p>'
-    +'<a href="'+mail("Bank transfer for Bill "+cur.id)+'"><button class="btn" style="width:100%">Email me and I’ll send my bank details</button></a>';
+    +'<a href="'+mail("Bank transfer for "+cur.ref)+'"><button class="btn" style="width:100%">Email me and I’ll send my bank details</button></a>';
 }
 function sendBank(){
   var e=$("rqEmail").value.trim(),m=$("rqMsg");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){m.textContent="Please enter a valid email address.";return}
   if($("rqHp").value){return}
   m.textContent="Sending…";
-  var a=parseFloat($("amt").value)||"";
+  var a="";
   var body=new URLSearchParams({email:e,bill:cur.id,lender:cur.lender,amount:a});
   fetch(CFG.hook,{method:"POST",mode:"no-cors",body:body})
    .then(function(){m.textContent="Sent. Check your inbox (and spam folder) in a minute. Thank you."})
    .catch(function(){m.textContent="Could not send. Please email me at "+CFG.email+" and I will reply straight away."});
 }
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function openList(){
+  var rows=CONTRIBUTORS.slice().reverse().map(function(c){
+    var b=BILLS.find(function(x){return x.id===c.bill});
+    var to=b?("Bill "+b.id+": "+b.lender+(b.end?" ("+b.end+")":"")):(c.bill||"General");
+    return '<div class="crow"><div><b>'+esc(c.name||"Anonymous")+'</b><div class="sm">towards '+esc(to)+(c.date?" · "+esc(c.date):"")+'</div></div><div class="camt">'+f(c.amount)+'</div></div>'}).join("");
+  $("sheet").innerHTML='<div class="row"><h2>Contributors</h2><button class="ghost" onclick="closeM()">Close</button></div>'
+    +'<p class="sm">Thank you to everyone who has helped. Names are shown only with permission, and each amount shows the bill it went to.</p>'
+    +(rows||'<p>No contributions yet. Be the first, and your name (if you wish) will appear here.</p>');
+  $("modal").classList.add("on");
+}
 function mail(s){return "mailto:"+CFG.email+"?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent("Hi, I’d like to help with this bill.")}
-function setAmt(v){$("amt").value=v;upd()}
 function tab(n,btn){document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id==="p"+n)});
   document.querySelectorAll(".tabs button").forEach(function(b){b.classList.remove("on")});btn.classList.add("on")}
 function upd(){
-  var a=parseFloat($("amt").value)||0;
-  var url="upi://pay?pa="+encodeURIComponent(CFG.upi)+"&pn="+encodeURIComponent(CFG.name)+(a?"&am="+a:"")+"&cu=INR&tn="+encodeURIComponent("Bill "+cur.id);
+  var a=0;
+  var url="upi://pay?pa="+encodeURIComponent(CFG.upi)+"&pn="+encodeURIComponent(CFG.name)+(a?"&am="+a:"")+"&cu=INR&tn="+encodeURIComponent(cur.ref);
   $("upilink").href=url;
   var q=$("qr");q.innerHTML="";
   try{new QRCode(q,{text:url,width:190,height:190})}catch(e){q.textContent="QR unavailable: use the UPI ID below."}
@@ -255,6 +276,9 @@ function closeM(){$("modal").classList.remove("on")}
 $("modal").addEventListener("click",function(e){if(e.target===this)closeM()});
 function openStory(){$("story").open=true}
 if(location.hash==="#story"){openStory()}
+BILLS.forEach(function(b){b.raised=b.raised||0});
+CONTRIBUTORS.forEach(function(c){var b=BILLS.find(function(x){return x.id===c.bill});if(b)b.raised+=c.amount});
+$("cBtn").textContent="Contributors"+(CONTRIBUTORS.length?" ("+CONTRIBUTORS.length+")":"");
 render();
 </script>
 </body>
